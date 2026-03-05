@@ -23,7 +23,7 @@ if(ZLIB_TESTZLIB_BUILD_SHARED)
         install(
             TARGETS zlib_testzlib
             COMPONENT Runtime
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>")
     endif(ZLIB_TESTZLIB_INSTALL)
 endif(ZLIB_TESTZLIB_BUILD_SHARED)
 
@@ -39,6 +39,6 @@ if(ZLIB_TESTZLIB_BUILD_STATIC)
         install(
             TARGETS zlib_testzlibStatic
             COMPONENT Runtime
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>")
     endif(ZLIB_TESTZLIB_INSTALL)
 endif(ZLIB_TESTZLIB_BUILD_STATIC)

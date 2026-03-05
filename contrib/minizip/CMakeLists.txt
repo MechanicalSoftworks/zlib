@@ -223,9 +223,9 @@ if(MINIZIP_INSTALL)
             TARGETS libminizip minizip miniunzip
             COMPONENT Runtime
             EXPORT minizipSharedExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>"
+            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT minizipSharedExport
             FILE minizip-shared.cmake
@@ -249,9 +249,9 @@ if(MINIZIP_INSTALL)
             TARGETS minizipstatic miniunzipstatic
             COMPONENT Runtime
             EXPORT minizipStaticExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>"
+            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT minizipStaticExport
             FILE minizip-static.cmake

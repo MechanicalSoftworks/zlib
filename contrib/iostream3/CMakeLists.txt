@@ -149,8 +149,8 @@ if(ZLIB_IOSTREAM3_INSTALL)
             TARGETS zlib_iostream3_iostreamv3
             COMPONENT Runtime
             EXPORT zlibiostream3SharedExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT zlibiostream3SharedExport
             FILE iostreamv3-shared.cmake
@@ -172,7 +172,7 @@ if(ZLIB_IOSTREAM3_INSTALL)
             TARGETS zlib_iostream3_iostreamv3Static
             COMPONENT Development
             EXPORT iostream3StaticExport
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT iostream3StaticExport
             FILE iostreamv3-static.cmake

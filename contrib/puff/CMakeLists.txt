@@ -103,8 +103,8 @@ if(ZLIB_PUFF_INSTALL)
             TARGETS zlib_puff_puff
             COMPONENT Runtime
             EXPORT puffSharedExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT puffSharedExport
             FILE puff-shared.cmake
@@ -126,7 +126,7 @@ if(ZLIB_PUFF_INSTALL)
             TARGETS zlib_puff_puffStatic
             COMPONENT Development
             EXPORT puffStaticExport
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT puffStaticExport
             FILE puff-static.cmake

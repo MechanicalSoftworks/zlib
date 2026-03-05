@@ -115,8 +115,8 @@ if(ZLIB_BLAST_INSTALL)
             TARGETS zlib_blast_blast
             COMPONENT Runtime
             EXPORT zlibBlastSharedExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT zlibBlastSharedExport
             FILE blast-shared.cmake
@@ -138,7 +138,7 @@ if(ZLIB_BLAST_INSTALL)
             TARGETS zlib_blast_blastStatic
             COMPONENT Development
             EXPORT zlibBlastStaticExport
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT zlibBlastStaticExport
             FILE blast-static.cmake

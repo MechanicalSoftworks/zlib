@@ -228,9 +228,9 @@ if(ZLIB_INSTALL)
             TARGETS zlib
             COMPONENT Runtime
             EXPORT zlibSharedExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>"
+            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT zlibSharedExport
             FILE ZLIB-shared.cmake
@@ -241,7 +241,7 @@ if(ZLIB_INSTALL)
             install(
                 FILES $<TARGET_PDB_FILE:zlib>
                 COMPONENT Runtime
-                DESTINATION ${CMAKE_INSTALL_BINDIR}
+                DESTINATION ${CMAKE_INSTALL_BINDIR}/$<CONFIG>
                 CONFIGURATIONS Debug OR RelWithDebInfo
                 OPTIONAL)
         endif(MSVC)
@@ -252,9 +252,9 @@ if(ZLIB_INSTALL)
             TARGETS zlibstatic
             COMPONENT Development
             EXPORT zlibStaticExport
-            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/$<CONFIG>"
+            ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>"
+            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/$<CONFIG>")
         install(
             EXPORT zlibStaticExport
             FILE ZLIB-static.cmake
